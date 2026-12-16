@@ -5,7 +5,11 @@
 #
 # 用 nginx-unprivileged:进程以 uid 101 运行、监听 8080,
 # 配合 Deployment 的 runAsNonRoot 才成立。官方 nginx 镜像是 root + 80 端口。
-FROM docker.io/nginxinc/nginx-unprivileged:1.29-alpine
+#
+# 基础镜像从 ghcr 拉:docker.io/nginxinc/nginx-unprivileged 10-19 起停更(1.29-alpine 05-11 后没再推),
+# 带 brotli-libs 1.2.0(CVE-2026-111497,Critical),重跑构建也修不掉。上游只往 ghcr 发了。
+# 1.30.x 是 1.29 主线分出的 stable 线,arm64 层实测 brotli-libs 1.2.1-r0;钉多架构 index digest。
+FROM ghcr.io/nginx/nginx-unprivileged:1.30.9-alpine@sha256:4d4a6da0f8f556d28219a23cf9560936a6c340575989adb5446e56847bf74829
 
 USER root
 
